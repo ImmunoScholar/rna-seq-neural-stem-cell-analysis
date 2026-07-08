@@ -1,0 +1,202 @@
+---
+title: "Computational RNA-seq Analysis of Neural Stem Cell Differentiation"
+author: "Priya Dharshani V"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+library(here)
+library(knitr)
+library(dplyr)
+```
+
+# Overview
+
+This report summarizes a complete RNA-seq differential expression workflow performed on mouse neural stem cell differentiation data.
+
+The workflow included:
+
+- Quality control
+- Differential expression analysis (DESeq2)
+- Gene annotation
+- Volcano plot
+- MA plot
+- Heatmap
+- GO enrichment
+- KEGG enrichment
+- Gene Set Enrichment Analysis (GSEA)
+
+---
+
+# Differential Expression Summary
+
+```{r}
+deg <- read.csv(
+  here(
+    "results",
+    "DEG_covariate",
+    "DESeq2_covariate_significant_annotated.csv"
+  )
+)
+
+cat("Significant genes identified:", nrow(deg))
+```
+
+---
+
+# Volcano Plot
+
+```{r}
+volcano <- list.files(
+  here("results","Volcano"),
+  pattern="png$",
+  full.names=TRUE
+)
+
+if(length(volcano)>0){
+  knitr::include_graphics(volcano[1])
+}else{
+  cat("Volcano figure not found.")
+}
+```
+
+---
+
+# MA Plot
+
+```{r}
+ma <- list.files(
+  here("results","MA_plot"),
+  pattern="png$",
+  full.names=TRUE
+)
+
+if(length(ma)>0){
+  knitr::include_graphics(ma[1])
+}else{
+  cat("MA plot not found.")
+}
+```
+
+---
+
+# Heatmap
+
+```{r}
+heat <- list.files(
+  here("results","Heatmap"),
+  pattern="png$",
+  full.names=TRUE
+)
+
+if(length(heat)>0){
+  knitr::include_graphics(heat[1])
+}else{
+  cat("Heatmap not found.")
+}
+```
+
+---
+
+# Gene Ontology Enrichment
+
+```{r}
+go_table <- read.csv(
+  here(
+    "results",
+    "GO",
+    "GO_BP_results.csv"
+  )
+)
+
+kable(head(go_table,10))
+```
+
+```{r}
+gofig <- list.files(
+  here("results","GO"),
+  pattern="dotplot.png$",
+  full.names=TRUE
+)
+
+if(length(gofig)>0){
+  knitr::include_graphics(gofig[1])
+}
+```
+
+---
+
+# KEGG Pathway Enrichment
+
+```{r}
+kegg_table <- read.csv(
+  here(
+    "results",
+    "KEGG",
+    "KEGG_results.csv"
+  )
+)
+
+kable(head(kegg_table,10))
+```
+
+```{r}
+keggfig <- list.files(
+  here("results","KEGG"),
+  pattern="dotplot.png$",
+  full.names=TRUE
+)
+
+if(length(keggfig)>0){
+  knitr::include_graphics(keggfig[1])
+}
+```
+
+---
+
+# Gene Set Enrichment Analysis (GSEA)
+
+```{r}
+gsea_table <- read.csv(
+  here(
+    "results",
+    "GSEA",
+    "GSEA_results.csv"
+  )
+)
+
+kable(head(gsea_table,10))
+```
+
+```{r}
+gseafig <- list.files(
+  here("results","GSEA"),
+  pattern="ridgeplot.png$",
+  full.names=TRUE
+)
+
+if(length(gseafig)>0){
+  knitr::include_graphics(gseafig[1])
+}
+```
+
+---
+
+# Session Information
+
+```{r}
+sessionInfo()
+```
